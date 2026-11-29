@@ -23,7 +23,7 @@ type ConvertFormat = keyof typeof MIME_BY_CONVERT_FORMAT;
 function assertEncodedAs(blob: Blob, mimeType: string, format: ConvertFormat): void {
     if (blob.type !== mimeType) {
         throw new Error(
-            `This browser cannot encode ${FORMAT_LABELS[format]} images. Choose another output format, or use a browser that includes a ${FORMAT_LABELS[format]} encoder.`
+            `This browser cannot encode ${FORMAT_LABELS[format]} images. Choose another output format, or use a browser with ${FORMAT_LABELS[format]} support.`
         );
     }
 }

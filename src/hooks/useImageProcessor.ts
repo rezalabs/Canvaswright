@@ -293,9 +293,11 @@ export function useImageProcessor() {
 
         // SVG files must be rasterized on the main thread before being sent to the worker.
         // createImageBitmap does not support SVG blobs reliably across browsers in workers.
-        // The 'svg' compression operation is text-based and does not need rasterization.
+        // The 'svg' compression operation is text-based, and the safety check reads the
+        // file's own bytes, so neither needs a bitmap.
+        const needsBitmap = operation.type !== 'svg' && operation.type !== 'safety-check';
         let fileToProcess = file;
-        if (isSvgFile(file) && operation.type !== 'svg') {
+        if (isSvgFile(file) && needsBitmap) {
             try {
                 fileToProcess = await rasterizeSvg(file);
             } catch (e) {
@@ -344,7 +346,7 @@ export function useImageProcessor() {
             if (f.status !== 'pending') continue;
 
             let fileToProcess = f.file;
-            if (isSvgFile(f.file) && operation.type !== 'svg') {
+            if (isSvgFile(f.file) && operation.type !== 'svg' && operation.type !== 'safety-check') {
                 try {
                     fileToProcess = await rasterizeSvg(f.file);
                 } catch (e) {

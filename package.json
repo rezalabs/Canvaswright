@@ -1,7 +1,7 @@
 {
   "name": "canvaswright",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Private image tools that run in the browser: compress, convert, resize, inspect metadata, and build favicon sets without uploading a file.",
   "license": "MIT",
   "homepage": "https://rezalabs.github.io/Canvaswright/",

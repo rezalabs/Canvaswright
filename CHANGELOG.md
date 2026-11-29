@@ -6,6 +6,14 @@ The public surface is the set of tools and their behaviour in the browser. Anyth
 
 ## Unreleased
 
+## [0.1.1](https://github.com/rezalabs/Canvaswright/releases/tag/v0.1.1) - 2026-11-29
+
+### Fixed
+
+- The Safety Check tool inspects an SVG file's own bytes instead of a PNG rasterized from it, so the declared type and the metadata scan describe the file the user chose.
+- The EXIF marker scan no longer misses a marker that ends at the last byte of the 64 KB window.
+- The message shown when a browser cannot encode the requested format reads correctly for every format, including AVIF.
+
 ## [0.1.0](https://github.com/rezalabs/Canvaswright/releases/tag/v0.1.0) - 2026-11-29
 
 First public release.
