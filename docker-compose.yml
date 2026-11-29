@@ -1,0 +1,36 @@
+services:
+  canvaswright:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    # Loopback only, on a port that avoids the usual dev-server numbers and
+    # sits below the OS ephemeral range, so it cannot collide with an outbound
+    # connection. Put a reverse proxy in front to expose the site.
+    ports:
+      - "127.0.0.1:27418:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    # The image serves static files and needs nothing else: an immutable root
+    # filesystem, one writable temporary directory, no capabilities, and no
+    # privilege escalation.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+    labels:
+      - "com.canvaswright.description=Canvaswright - Private browser-native image tools"
+      - "com.canvaswright.version=0.1.0"

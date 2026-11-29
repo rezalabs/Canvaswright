@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Canvaswright: Private Browser Image Tools</title>
+  <desc id="desc">The Canvaswright mark, a frame holding a smaller amber image, above the name and the six tools: compress, convert, resize, favicon, safety check, and batch, all running on your device.</desc>
+
+  <!-- Source drawing for og-image.png, the file the page metadata references.
+       Render it inline in a page that has Sofia Sans loaded, at 1200 by 630,
+       so the text is set in the real faces. -->
+  <rect width="1200" height="630" fill="#171310"/>
+
+  <!-- Mark: the 32-unit drawing from public/icon.svg at 5x scale -->
+  <g transform="translate(88 70) scale(5)">
+    <rect x="4" y="8" width="24" height="16" rx="2.5" fill="none" stroke="#ede9e2" stroke-width="2"/>
+    <rect x="7.75" y="12.75" width="11.5" height="7.5" rx="1" fill="#f5a84b" stroke="#f6bb6a" stroke-width="1.5"/>
+  </g>
+
+  <text x="86" y="340" fill="#ede9e2" font-family="'Sofia Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="-1">Canvaswright</text>
+  <text x="90" y="398" fill="#c3bdb6" font-family="'Sofia Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="400">Compress, convert, resize, and inspect images on your device.</text>
+
+  <line x1="88" y1="462" x2="1112" y2="462" stroke="#3c3531" stroke-width="2"/>
+
+  <g font-family="'Sofia Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="600" fill="#ede9e2">
+    <text x="88" y="516">Compress</text>
+    <text x="257" y="516">Convert</text>
+    <text x="404" y="516">Resize</text>
+    <text x="533" y="516">Favicon</text>
+    <text x="675" y="516">Safety check</text>
+    <text x="878" y="516">Batch</text>
+  </g>
+
+  <text x="88" y="570" fill="#f6bb6a" font-family="'Sofia Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600">No uploads. No tracking. Runs in the browser.</text>
+</svg>

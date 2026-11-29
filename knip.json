@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/app/**/{page,layout,error,not-found,manifest,robots,sitemap}.{ts,tsx}"
+  ],
+  "project": [
+    "*.{js,cjs,mjs,ts}",
+    "src/**/*.{ts,tsx}"
+  ],
+  "ignoreDependencies": [
+    "eslint-config-next"
+  ]
+}
