@@ -4,6 +4,7 @@ import { FAVICON_SIZES, APPLE_TOUCH_ICON_SIZE, FORMAT_LABELS } from '../constant
 import { MIME_AVIF, MIME_JPEG, MIME_PNG, MIME_WEBP, MIME_SVG, MIME_ICO } from '../constants/mime';
 import { extensionForMime } from '../utils/mime';
 import { minifySvg } from '../utils/svg';
+import { hasExifMarker } from '../utils/exif';
 import { logger } from '../utils/logger';
 
 /** The image types a convert operation can request, and the MIME type each one asks the encoder for. */
@@ -372,17 +373,10 @@ async function checkSafety(file: File): Promise<SafetyResult> {
     if (matchesAscii(bytes, 4, 'ftyp') && matchesAscii(bytes, 8, 'avif')) detectedMimeType = MIME_AVIF;
     if (matchesAscii(bytes, 0, '<?xm')) detectedMimeType = MIME_SVG;
 
-    // 2. Basic Exif Check (Search for "Exif" string in first 64KB)
+    // 2. Metadata marker check over the first 64 KB, where a JPEG APP1 and the
+    // other metadata containers keep their tag.
     const exifBuffer = await file.slice(0, 64 * 1024).arrayBuffer();
-    const exifView = new Uint8Array(exifBuffer);
-    let hasExifMarkers = false;
-    // "Exif" in ASCII is 0x45 0x78 0x69 0x66
-    for (let i = 0; i < exifView.length - 4; i++) {
-        if (exifView[i] === 0x45 && exifView[i+1] === 0x78 && exifView[i+2] === 0x69 && exifView[i+3] === 0x66) {
-            hasExifMarkers = true;
-            break;
-        }
-    }
+    const hasExifMarkers = hasExifMarker(new Uint8Array(exifBuffer));
 
     return {
         mimeType: file.type,

@@ -33,4 +33,4 @@ services:
           memory: 128M
     labels:
       - "com.canvaswright.description=Canvaswright - Private browser-native image tools"
-      - "com.canvaswright.version=0.1.1"
+      - "com.canvaswright.version=0.1.2"
